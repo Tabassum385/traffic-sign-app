@@ -1,8 +1,0 @@
-streamlit
-numpy
-pillow
-joblib
-opencv-python-headless
-scikit-image
-scikit-learn
-tensorflow-cpu
