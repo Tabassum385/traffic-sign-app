@@ -27,13 +27,19 @@ def show_image(img, caption=None, width=150):
     buffer = io.BytesIO()
     img.convert("RGB").save(buffer, format="PNG")
     encoded = base64.b64encode(buffer.getvalue()).decode()
-    caption_html = (f"<div style='text-align:center;font-size:0.85rem;opacity:0.8'>"
-                    f"{caption}</div>") if caption else ""
-    st.markdown(
-        f"<div><img src='data:image/png;base64,{encoded}' width='{width}' "
-        f"style='max-width:100%'>{caption_html}</div>",
-        unsafe_allow_html=True,
+    caption_html = ""
+    if caption:
+        caption_html = (
+            "<div style='text-align:center;font-size:0.85rem;opacity:0.8;margin-top:4px'>"
+            f"{caption}</div>"
+        )
+    html = (
+        "<div style='display:flex;flex-direction:column;align-items:center;margin-bottom:12px'>"
+        f"<img src='data:image/png;base64,{encoded}' "
+        f"style='width:{width}px;max-width:100%;height:auto;border-radius:4px'>"
+        f"{caption_html}</div>"
     )
+    st.markdown(html, unsafe_allow_html=True)
 
 
 def load_metrics():
@@ -424,21 +430,18 @@ def gallery_page():
         "Label": c["label"], "GTSRB ClassId": c["class_id"], "Name": c["name"],
         "Category": c["category"], "Description": c["description"]} for c in config.CLASSES]))
 
-    tabs = st.tabs(config.CATEGORIES)
-    for tab, category in zip(tabs, config.CATEGORIES):
-        with tab:
-            for c in [x for x in config.CLASSES if x["category"] == category]:
-                st.markdown(f"#### {c['name']}")
-                st.write(c["description"])
-                files = gallery_files(c["label"])
-                if files:
-                    cols = st.columns(4)
-                    for i, path in enumerate(files[:8]):
-                        with cols[i % 4]:
-                            show_image(path, width=220)
-                else:
-                    st.caption("No sample images yet.")
-                st.divider()
+    for c in config.CLASSES:
+        st.markdown(f"#### {c['name']}")
+        st.write(c["description"])
+        files = gallery_files(c["label"])
+        if files:
+            cols = st.columns(4)
+            for i, path in enumerate(files[:8]):
+                with cols[i % 4]:
+                    show_image(path, width=220)
+        else:
+            st.caption("No sample images yet.")
+        st.divider()
 
 
 def about_page():
