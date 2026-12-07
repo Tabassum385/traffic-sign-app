@@ -18,14 +18,19 @@ ALLOWED_TYPES = ["png", "jpg", "jpeg", "ppm", "bmp"]
 
 # ----------------------------------------------------------------- helpers
 def show_image(img, caption=None, width=150):
-    """Show an image as a square of the given width, padded so the whole sign is visible."""
-    if isinstance(img, np.ndarray):
-        img = Image.fromarray(img)
-    elif not isinstance(img, Image.Image):
-        img = Image.open(img)
-    img = ImageOps.pad(img.convert("RGB"), (width, width),
-                       method=Image.Resampling.BILINEAR, color=(30, 33, 40))
-    st.image(img, caption=caption, width=width)
+    """Show an image as a square of the given width. Shows an error message if it fails."""
+    try:
+        if isinstance(img, np.ndarray):
+            pil_image = Image.fromarray(img)
+        elif isinstance(img, Image.Image):
+            pil_image = img
+        else:
+            pil_image = Image.open(img)
+        pil_image = ImageOps.pad(pil_image.convert("RGB"), (width, width),
+                                 method=Image.Resampling.BILINEAR, color=(30, 33, 40))
+        st.image(pil_image, caption=caption, width=width)
+    except Exception as error:
+        st.error(f"Image load error: {getattr(img, 'name', img)} → {error}")
 
 
 def load_metrics():
@@ -420,13 +425,14 @@ def gallery_page():
         st.markdown(f"#### {c['name']}")
         st.write(c["description"])
         files = gallery_files(c["label"])
+        st.caption(f"Images found in assets/samples/{c['label']}: {len(files)}")
         if files:
             cols = st.columns(4)
             for i, path in enumerate(files[:8]):
                 with cols[i % 4]:
                     show_image(path, width=200)
         else:
-            st.caption("No sample images yet.")
+            st.warning(f"No sample images found for {c['name']}.")
         st.divider()
 
 
