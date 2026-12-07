@@ -1,8 +1,10 @@
 streamlit
-numpy==2.4.6
-pillow
-joblib==1.6.0
-opencv-python-headless
-scikit-image
+tensorflow==2.21.0
 scikit-learn==1.6.1
-tensorflow-cpu==2.21.0
+scikit-image
+opencv-python-headless
+numpy
+pandas
+matplotlib
+joblib
+pillow
