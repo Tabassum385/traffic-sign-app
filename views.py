@@ -1,5 +1,7 @@
 """Page views for the Traffic Sign Recognition web app."""
+import base64
 import hashlib
+import io
 import json
 from datetime import datetime
 
@@ -17,6 +19,23 @@ ALLOWED_TYPES = ["png", "jpg", "jpeg", "ppm", "bmp"]
 
 
 # ----------------------------------------------------------------- helpers
+def show_image(img, caption=None, width=150):
+    if isinstance(img, np.ndarray):
+        img = Image.fromarray(img)
+    elif not isinstance(img, Image.Image):
+        img = Image.open(img)
+    buffer = io.BytesIO()
+    img.convert("RGB").save(buffer, format="PNG")
+    encoded = base64.b64encode(buffer.getvalue()).decode()
+    caption_html = (f"<div style='text-align:center;font-size:0.85rem;opacity:0.8'>"
+                    f"{caption}</div>") if caption else ""
+    st.markdown(
+        f"<div><img src='data:image/png;base64,{encoded}' width='{width}' "
+        f"style='max-width:100%'>{caption_html}</div>",
+        unsafe_allow_html=True,
+    )
+
+
 def load_metrics():
     if config.METRICS_PATH.exists():
         return json.loads(config.METRICS_PATH.read_text(encoding="utf-8"))
@@ -234,7 +253,7 @@ def predict_page():
 
     left, right = st.columns([1, 2])
     with left:
-        st.image(image, caption="Preview", width=260)
+        show_image(image, caption="Preview", width=260)
         run = st.button("Run ML + DL prediction", type="primary")
         if st.button("Reset / clear prediction"):
             reset_state()
@@ -269,7 +288,7 @@ def show_ml_section(result, image):
     for i, (title, array) in enumerate(maps.items()):
         display = array if array.ndim == 3 else to_uint8(array)
         with cols[i % 3]:
-            st.image(display, caption=title, width=200)
+            show_image(display, caption=title, width=200)
     vector_length = len(features.extract_handcrafted_features(image))
     st.caption(
         f"Feature vector length: {vector_length}. Colour histograms (HSV), colour moments "
@@ -286,7 +305,7 @@ def show_dl_section(result):
     cols = st.columns(4)
     for i in range(min(8, maps.shape[-1])):
         with cols[i % 4]:
-            st.image(to_uint8(maps[:, :, i]), caption=f"Filter {i + 1}", width=150)
+            show_image(to_uint8(maps[:, :, i]), caption=f"Filter {i + 1}", width=150)
     prediction_card("DL prediction (Simple CNN)", result["cnn"], result["true_label"])
 
 
@@ -416,7 +435,7 @@ def gallery_page():
                     cols = st.columns(4)
                     for i, path in enumerate(files[:8]):
                         with cols[i % 4]:
-                            st.image(Image.open(path), width=150)
+                            show_image(path, width=150)
                 else:
                     st.caption("No sample images yet.")
                 st.divider()
