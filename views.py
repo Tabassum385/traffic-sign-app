@@ -1,7 +1,5 @@
 """Page views for the Traffic Sign Recognition web app."""
-import base64
 import hashlib
-import io
 import json
 from datetime import datetime
 
@@ -9,7 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
-from PIL import Image
+from PIL import Image, ImageOps
 
 import config
 import features
@@ -20,26 +18,14 @@ ALLOWED_TYPES = ["png", "jpg", "jpeg", "ppm", "bmp"]
 
 # ----------------------------------------------------------------- helpers
 def show_image(img, caption=None, width=150):
+    """Show an image as a square of the given width, padded so the whole sign is visible."""
     if isinstance(img, np.ndarray):
         img = Image.fromarray(img)
     elif not isinstance(img, Image.Image):
         img = Image.open(img)
-    buffer = io.BytesIO()
-    img.convert("RGB").save(buffer, format="PNG")
-    encoded = base64.b64encode(buffer.getvalue()).decode()
-    caption_html = ""
-    if caption:
-        caption_html = (
-            "<div style='text-align:center;font-size:0.85rem;opacity:0.8;margin-top:4px'>"
-            f"{caption}</div>"
-        )
-    html = (
-        "<div style='display:flex;flex-direction:column;align-items:center;margin-bottom:12px'>"
-        f"<img src='data:image/png;base64,{encoded}' "
-        f"style='width:{width}px;max-width:100%;height:auto;border-radius:4px'>"
-        f"{caption_html}</div>"
-    )
-    st.markdown(html, unsafe_allow_html=True)
+    img = ImageOps.pad(img.convert("RGB"), (width, width),
+                       method=Image.Resampling.BILINEAR, color=(30, 33, 40))
+    st.image(img, caption=caption, width=width)
 
 
 def load_metrics():
@@ -294,7 +280,7 @@ def show_ml_section(result, image):
     for i, (title, array) in enumerate(maps.items()):
         display = array if array.ndim == 3 else to_uint8(array)
         with cols[i % 3]:
-            show_image(display, caption=title, width=300)
+            show_image(display, caption=title, width=260)
     vector_length = len(features.extract_handcrafted_features(image))
     st.caption(
         f"Feature vector length: {vector_length}. Colour histograms (HSV), colour moments "
@@ -311,7 +297,7 @@ def show_dl_section(result):
     cols = st.columns(4)
     for i in range(min(8, maps.shape[-1])):
         with cols[i % 4]:
-            show_image(to_uint8(maps[:, :, i]), caption=f"Filter {i + 1}", width=220)
+            show_image(to_uint8(maps[:, :, i]), caption=f"Filter {i + 1}", width=200)
     prediction_card("DL prediction (Simple CNN)", result["cnn"], result["true_label"])
 
 
@@ -438,7 +424,7 @@ def gallery_page():
             cols = st.columns(4)
             for i, path in enumerate(files[:8]):
                 with cols[i % 4]:
-                    show_image(path, width=220)
+                    show_image(path, width=200)
         else:
             st.caption("No sample images yet.")
         st.divider()
