@@ -1,0 +1,423 @@
+{
+  "class_names": [
+    "Speed limit 30",
+    "Priority road",
+    "Yield",
+    "Stop",
+    "No entry",
+    "Road work",
+    "Traffic signals",
+    "Children crossing",
+    "Turn right ahead",
+    "Turn left ahead"
+  ],
+  "test_samples": 3900,
+  "sklearn_version": "1.6.1",
+  "tensorflow_version": "2.21.0",
+  "models": {
+    "ml": {
+      "name": "Handcrafted + Logistic Regression",
+      "accuracy": 0.9871794871794872,
+      "macro_precision": 0.9863682157946052,
+      "macro_recall": 0.975808776167472,
+      "macro_f1": 0.980224070693098,
+      "avg_time_ms": 8.908109720000539,
+      "per_class": [
+        {
+          "class": "Speed limit 30",
+          "precision": 0.9930939226519337,
+          "recall": 0.9986111111111111,
+          "f1": 0.9958448753462604,
+          "support": 720
+        },
+        {
+          "class": "Priority road",
+          "precision": 1.0,
+          "recall": 0.9985507246376811,
+          "f1": 0.9992748368382887,
+          "support": 690
+        },
+        {
+          "class": "Yield",
+          "precision": 1.0,
+          "recall": 0.9986111111111111,
+          "f1": 0.9993050729673384,
+          "support": 720
+        },
+        {
+          "class": "Stop",
+          "precision": 1.0,
+          "recall": 0.9814814814814815,
+          "f1": 0.9906542056074766,
+          "support": 270
+        },
+        {
+          "class": "No entry",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 360
+        },
+        {
+          "class": "Road work",
+          "precision": 0.9294117647058824,
+          "recall": 0.9875,
+          "f1": 0.9575757575757575,
+          "support": 480
+        },
+        {
+          "class": "Traffic signals",
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091,
+          "support": 180
+        },
+        {
+          "class": "Children crossing",
+          "precision": 0.9411764705882353,
+          "recall": 0.96,
+          "f1": 0.9504950495049505,
+          "support": 150
+        },
+        {
+          "class": "Turn right ahead",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 210
+        },
+        {
+          "class": "Turn left ahead",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 120
+        }
+      ],
+      "confusion_matrix": [
+        [
+          719,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          689,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          719,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          265,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          360,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          474,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          27,
+          150,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          144,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          210,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          120
+        ]
+      ]
+    },
+    "cnn": {
+      "name": "Simple CNN",
+      "accuracy": 0.9774358974358974,
+      "macro_precision": 0.9743638172692712,
+      "macro_recall": 0.9767282608695652,
+      "macro_f1": 0.9748436835646693,
+      "avg_time_ms": 77.72697440999991,
+      "per_class": [
+        {
+          "class": "Speed limit 30",
+          "precision": 0.98224043715847,
+          "recall": 0.9986111111111111,
+          "f1": 0.990358126721763,
+          "support": 720
+        },
+        {
+          "class": "Priority road",
+          "precision": 1.0,
+          "recall": 0.9681159420289855,
+          "f1": 0.9837997054491899,
+          "support": 690
+        },
+        {
+          "class": "Yield",
+          "precision": 0.9485488126649076,
+          "recall": 0.9986111111111111,
+          "f1": 0.972936400541272,
+          "support": 720
+        },
+        {
+          "class": "Stop",
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 270
+        },
+        {
+          "class": "No entry",
+          "precision": 1.0,
+          "recall": 0.9138888888888889,
+          "f1": 0.9550072568940493,
+          "support": 360
+        },
+        {
+          "class": "Road work",
+          "precision": 0.9892008639308856,
+          "recall": 0.9541666666666667,
+          "f1": 0.9713679745493107,
+          "support": 480
+        },
+        {
+          "class": "Traffic signals",
+          "precision": 0.9717514124293786,
+          "recall": 0.9555555555555556,
+          "f1": 0.9635854341736695,
+          "support": 180
+        },
+        {
+          "class": "Children crossing",
+          "precision": 0.8705882352941177,
+          "recall": 0.9866666666666667,
+          "f1": 0.925,
+          "support": 150
+        },
+        {
+          "class": "Turn right ahead",
+          "precision": 0.9813084112149533,
+          "recall": 1.0,
+          "f1": 0.9905660377358491,
+          "support": 210
+        },
+        {
+          "class": "Turn left ahead",
+          "precision": 1.0,
+          "recall": 0.9916666666666667,
+          "f1": 0.99581589958159,
+          "support": 120
+        }
+      ],
+      "confusion_matrix": [
+        [
+          719,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          668,
+          8,
+          0,
+          0,
+          1,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          719,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          270,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          31,
+          0,
+          329,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          0,
+          458,
+          0,
+          14,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          172,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          148,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          210,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          119
+        ]
+      ]
+    }
+  }
+}
