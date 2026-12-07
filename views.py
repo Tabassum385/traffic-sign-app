@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+from PIL import Image
 
 import config
 import features
@@ -415,8 +416,8 @@ def gallery_page():
                     cols = st.columns(4)
                     for i, path in enumerate(files[:8]):
                         with cols[i % 4]:
-                            st.image(str(path), width=150)
-                else:
+            st.image(Image.open(path), width=150)
+else:
                     st.caption("No sample images yet.")
                 st.divider()
 
