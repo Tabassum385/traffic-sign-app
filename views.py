@@ -1,5 +1,6 @@
 """Page views for the Traffic Sign Recognition web app."""
 import hashlib
+import io
 import json
 from datetime import datetime
 
@@ -28,7 +29,9 @@ def show_image(img, caption=None, width=150):
             pil_image = Image.open(img)
         pil_image = ImageOps.pad(pil_image.convert("RGB"), (width, width),
                                  method=Image.Resampling.BILINEAR, color=(30, 33, 40))
-        st.image(pil_image, caption=caption, width=width)
+        buffer = io.BytesIO()
+        pil_image.save(buffer, format="PNG")
+        st.image(buffer.getvalue(), caption=caption, width=width)
     except Exception as error:
         st.error(f"Image load error: {getattr(img, 'name', img)} → {error}")
 
